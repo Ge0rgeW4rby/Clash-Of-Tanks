@@ -1,0 +1,29 @@
+body { background: linear-gradient(#111217,#1a1a25); color:#fff; font-family:Inter,Arial,sans-serif; text-align:center; margin:0; }
+h1{margin:8px 0;font-size:20px}
+#hud{display:flex;justify-content:center;gap:12px;align-items:center;margin-bottom:6px}
+#message{color:#ffd54f;font-weight:700}
+#game-container{display:flex;justify-content:center}
+canvas{background:#20303a;border-radius:8px;border:3px solid #3a3a44;margin-bottom:8px;box-shadow:0 6px 20px rgba(0,0,0,0.5)}
+#cards{display:flex;justify-content:center;gap:10px;margin-bottom:20px;flex-wrap:wrap;padding:0 12px}
+.card{background:#2f3540;padding:10px 12px;border-radius:8px;cursor:grab;user-select:none;font-weight:700;box-shadow:0 6px 14px rgba(0,0,0,0.35);transition:transform .12s, box-shadow .12s; color:#fff; border:2px solid rgba(255,255,255,0.06)}
+.card:hover{transform:translateY(-4px); box-shadow:0 12px 26px rgba(0,0,0,0.6)}
+button{border:none;background:#3f7bd6;color:#fff;padding:8px 10px;border-radius:8px;font-weight:700;cursor:pointer}
+.overlay{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:999}
+.hidden{display:none}
+.menuBox{background:linear-gradient(#22242b,#2b2f36);padding:18px;border-radius:12px;width:420px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+.upgradesBox{width:520px;max-height:80vh;overflow:auto}
+.diffRow{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.diffBtn{padding:8px 10px;border-radius:8px;background:#5a5a66;color:#fff;cursor:pointer;font-weight:700}
+.diffBtn.selected{background:#ffd54f;color:#111;transform:scale(1.03)}
+.upgradeRow{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.03);padding:8px;border-radius:8px;margin-bottom:8px}
+.upgradeInfo{display:flex;gap:10px;align-items:center}
+.small{font-size:12px;color:#ddd}
+
+/* make menu buttons visually neutral when overwritten by JS for card colors */
+.card .card-label { pointer-events: none; }
+
+/* responsive tweak */
+@media (max-width:700px){
+  #cards{gap:8px}
+  .menuBox{width:92%}
+}

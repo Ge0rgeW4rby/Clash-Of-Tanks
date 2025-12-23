@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clash of Tanks — Full Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Clash of Tanks</h1>
+
+  <div id="hud">
+    <span>Gems: <strong id="gems">0</strong>/<span id="maxGemsLabel">0</span></span>
+    <span style="margin-left:12px">Gold: <strong id="gold">0</strong></span>
+    <button id="upgradesBtn">Upgrades</button>
+    <button id="pauseBtn" style="display:none">Pause</button>
+    <button id="resetBtn" style="display:none">Reset Match</button>
+    <button id="menuBtn">Main Menu</button>
+    <span id="difficultyLabel" style="margin-left:8px;font-weight:700"></span>
+    <span id="message"></span>
+  </div>
+
+  <div id="game-container">
+    <canvas id="gameCanvas" width="900" height="500"></canvas>
+  </div>
+
+  <div id="cards">
+    <div class="card" draggable="true" data-type="scout">Scout (2💎)</div>
+    <div class="card" draggable="true" data-type="medium">Medium (3💎)</div>
+    <div class="card" draggable="true" data-type="destroyer">Destroyer (4💎)</div>
+    <div class="card" draggable="true" data-type="assault">Assault (4💎)</div>
+    <div class="card" draggable="true" data-type="siege">Siege (5💎)</div>
+    <div class="card" draggable="true" data-type="ultimate">Ultimate (10💎)</div>
+  </div>
+
+  <!-- Menu Overlay -->
+  <div id="menuOverlay" class="overlay">
+    <div class="menuBox">
+      <h2>Clash of Tanks</h2>
+
+      <div class="diffRow">
+        <button class="diffBtn" data-diff="easy">TO EZ</button>
+        <button class="diffBtn" data-diff="medium">Medium</button>
+        <button class="diffBtn" data-diff="hard">Hard</button>
+        <button class="diffBtn selected" data-diff="extreme">OOOHHH MYYY GOD</button>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button id="playBtn" class="menuBtn">Play</button>
+        <button id="instructionsBtn" class="menuBtn">Instructions</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upgrades Overlay -->
+  <div id="upgradesOverlay" class="overlay hidden">
+    <div class="menuBox upgradesBox">
+      <h3>Upgrades</h3>
+      <div id="goldDisplay" style="text-align:left;margin-bottom:10px">Gold: <strong id="gold2">0</strong></div>
+      <div id="upgradesList"></div>
+      <div style="margin-top:10px; display:flex; gap:8px; justify-content:center">
+        <button id="closeUpgrades" class="menuBtn">Close</button>
+        <button id="resetUpgrades" class="menuBtn">Reset Upgrades</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instructions Overlay -->
+  <div id="instructionsOverlay" class="overlay hidden">
+    <div class="menuBox">
+      <h3>How to play</h3>
+      <p>Drag a card on the left half to deploy. Tanks go to the closest bridge, cross it, and then try to destroy enemy towers. Enemy launches waves in Extreme.</p>
+      <p>Win to earn gold. Use gold in Upgrades to improve tanks (HP / Damage / Speed).</p>
+      <button id="closeInstructions" class="menuBtn">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
